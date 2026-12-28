@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "dossier-viewer",
+      "runtimeExecutable": ".venv/bin/python",
+      "runtimeArgs": ["serve_dossier.py"],
+      "port": 3000,
+      "autoPort": true
+    }
+  ]
+}

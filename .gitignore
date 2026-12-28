@@ -1,0 +1,36 @@
+# Raw inputs are confidential. They are read once, distilled, and never version-controlled.
+inputs/*
+!inputs/README.md
+
+# Live person data stays local and untracked. Only the worked example ships in the template.
+people/*
+!people/_example/
+!people/README.md
+
+# Personal working notes (e.g. your own project backlog) kept local, out of the template.
+*.local.md
+
+# Local-only config, e.g. the promote-upstream leak scanlist (your org/person names).
+# Never committed - keeps maintainer-specific terms out of the tracked template.
+*.local
+
+# Machine-local Claude Code settings (permissions, etc.).
+.claude/settings.local.json
+
+# Python bytecode from the dev server (serve_dossier.py)
+__pycache__/
+.venv
+*.pyc
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# Editor temp files
+*.swp
+*~
+.vscode/
+.idea/
+
+# Anonymised samples written by the export-sample skill. Stay local until you send one yourself.
+exports/

@@ -1,0 +1,51 @@
+name: tests
+
+# Runs the dev-server unit tests on PRs that touch Python (or this workflow) and
+# on every push to main. A PR that changes no Python shows the `unittest` job as
+# "Skipped" (grey) rather than a hollow green pass — the job is gated by a
+# changed-files filter, since a job-level `if:` is the only thing that yields a
+# real "Skipped" status.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      py: ${{ steps.filter.outputs.py }}
+    steps:
+      # For pull_request, dorny/paths-filter lists changed files via the API — no
+      # checkout needed. Skipped on push (the unittest job runs unconditionally
+      # there), so no git-history compare is required.
+      - uses: dorny/paths-filter@v4
+        id: filter
+        if: github.event_name == 'pull_request'
+        with:
+          filters: |
+            py:
+              - '**.py'
+              - 'requirements.txt'
+              - '.github/workflows/tests.yml'
+
+  unittest:
+    needs: changes
+    # Push to main always runs (post-merge check); PRs run only when Python (or
+    # this workflow) changed — otherwise this job reports "Skipped".
+    if: github.event_name == 'push' || needs.changes.outputs.py == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      # Same repo-local venv as the local setup (docs/dev-server.md), so CI
+      # exercises the documented path rather than a global install.
+      - run: python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+      - run: .venv/bin/python -m unittest discover -v

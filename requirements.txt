@@ -1,0 +1,5 @@
+# Python dependencies for the dev server (serve_dossier.py) and its tests.
+# Install into the repo-local venv:
+#   python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+# The backup scripts (export_backup.py, restore_backup.py) are stdlib-only.
+markdown>=3.4
